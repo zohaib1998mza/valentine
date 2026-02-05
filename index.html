@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Shumaa ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 22px;
+      text-align: center;
+      width: 90%;
+      max-width: 380px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+      animation: fadeIn 0.8s ease;
+    }
+
+    h1, h2 {
+      margin: 10px 0;
+    }
+
+    p {
+      margin: 6px 0;
+    }
+
+    img {
+      width: 180px;
+      margin: 15px auto;
+      display: block;
+    }
+
+    button {
+      padding: 12px 22px;
+      border-radius: 30px;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 6px;
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    .no {
+      background: #e0e0e0;
+    }
+
+    .music {
+      background: #ffb703;
+      margin-top: 8px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="bulleya.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="card">
+
+  <h1>Hey Shumaa 💖</h1>
+  <p>I have a very important question for you…</p>
+  <p><strong>From Zohaib to Shumaa 🌹</strong></p>
+
+  <button class="music" onclick="playMusic()">Play Music 🎶</button>
+
+  <!-- STICKER -->
+  <img id="sticker"
+       src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaXNkbDVtZmdqbnU4d2V1bXJtZXF5OGk5MTRxM2U0dWxkZWt4c2VqaiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/Y4z9olnoVl5QI/giphy.gif"
+       alt="sad sticker">
+
+  <h2 id="question">Will you be my Valentine? 💌</h2>
+
+  <div>
+    <button class="yes" onclick="yesClicked()">Yes 💗</button>
+    <button class="no" onclick="noClicked()">No 😭</button>
+  </div>
+
+</div>
+
+<script>
+  const emojis = ["😭","🥺","😢","😞","💔","🥹","😿","😭😭"];
+
+  const sadStickers = [
+    "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZXVnZnd6bnF3NHYyM2F0Z2Y3c2Y1a2JzZ29kZDN5Z2YxMXA2ZCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/ROF8OQvDmxytW/giphy.gif",
+    "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ2V6ZHR3Y3Z3c3NwZnd0d2o2dGJ3d3YyM3Fkb2w1NHF2cXJtZCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/9Y5BbDSkSTiY8/giphy.gif",
+    "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbDN6dTVhZGZtaG41Y2ZxN3h4Y2VwMXd2N2JybW91MmNnZWx1dCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/OPU6wzx8JrHna/giphy.gif"
+  ];
+
+  let noCount = 0;
+
+  function playMusic() {
+    document.getElementById("music").play();
+  }
+
+  function noClicked() {
+    noCount++;
+
+    const emoji = emojis[noCount % emojis.length];
+    const sticker = sadStickers[noCount % sadStickers.length];
+
+    document.getElementById("question").innerText =
+      "Are you sure? " + emoji;
+
+    document.getElementById("sticker").src = sticker;
+  }
+
+  function yesClicked() {
+    document.getElementById("card").innerHTML = `
+      <h1>I love you Shumaa ❤️</h1>
+
+<img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2l4dXdtbHhwZ3VwZmlzZ3R3NHZ6N3Z0cWZxZW9vdnR6b3l6cCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/26FLdmIp6wJr91JAI/giphy.gif" alt="romantic kiss">
+
+      <p>Shumaa, you are my favourite person 💖</p>
+      <p>Thank you for coming into my life 😭✨</p>
+      <p>I promise to keep you happy always 🌹</p>
+
+      <p><strong>— Yours, Zohaib 💍</strong></p>
+      <h2>FOREVER ♾️</h2>
+    `;
+  }
+</script>
+
+</body>
+</html>
